@@ -6,8 +6,21 @@ use App\Enum\StatusType;
 use App\Repository\ProductRepository;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Component\Validator\Constraints as Assert;
+use OpenApi\Attributes as OA;
 use DateTimeImmutable;
 
+
+#[OA\Schema(
+    schema: 'Product',
+    required: ['name', 'price', 'status'],
+    properties: [
+        new OA\Property(property: 'id', type: 'integer', example: 1),
+        new OA\Property(property: 'name', type: 'string', example: 'iPhone'),
+        new OA\Property(property: 'price', type: 'integer', example: 999),
+        new OA\Property(property: 'status', type: 'string', enum: ['active', 'inactive']),
+        new OA\Property(property: 'createdAt', type: 'string', format: 'date-time')
+    ]
+)]
 #[ORM\Entity(repositoryClass: ProductRepository::class)]
 class Product
 {
