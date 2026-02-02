@@ -14,3 +14,6 @@ test:
 	docker compose exec php php bin/console doctrine:database:create --env=test --if-not-exists
 	docker compose exec php php bin/console doctrine:migrations:migrate --env=test --no-interaction
 	docker compose exec php php bin/phpunit
+
+cache/clear:
+	docker compose exec php bin/console cache:clear
