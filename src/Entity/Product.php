@@ -5,6 +5,7 @@ namespace App\Entity;
 use App\Enum\StatusType;
 use App\Repository\ProductRepository;
 use Doctrine\ORM\Mapping as ORM;
+use Symfony\Component\Validator\Constraints as Assert;
 use DateTimeImmutable;
 
 #[ORM\Entity(repositoryClass: ProductRepository::class)]
@@ -15,12 +16,16 @@ class Product
     #[ORM\Column(type: 'integer')]
     private ?int $id = null;
 
+    #[Assert\NotBlank(message: 'Название не должно быть пустым')]
     #[ORM\Column(type: 'string', length: 255)]
     private string $name;
 
+    #[Assert\Positive(message: 'Цена должна быть положительной')]
+    #[Assert\NotBlank(message: 'Цена не должна быть пустой')]
     #[ORM\Column(type: 'integer')]
     private int $price;
 
+    #[Assert\NotNull(message: 'Статус обязателен (active/inactive)')]
     #[ORM\Column(enumType: StatusType::class)]
     private StatusType $status;
 
