@@ -26,6 +26,3 @@ up/clean:
 	make up
 	make composer/install
 	make migrations
-
-test:
-	docker compose exec php php bin/phpunit
