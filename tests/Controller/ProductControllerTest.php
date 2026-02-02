@@ -25,7 +25,7 @@ class ProductControllerTest extends WebTestCase
     {
         $this->client->request(
             'POST',
-            '/products',
+            '/api/products',
             [],
             [],
             ['CONTENT_TYPE' => 'application/json'],
@@ -46,7 +46,7 @@ class ProductControllerTest extends WebTestCase
     {
         $this->client->request(
             'POST',
-            '/products',
+            '/api/products',
             [],
             [],
             ['CONTENT_TYPE' => 'application/json'],
@@ -72,7 +72,7 @@ class ProductControllerTest extends WebTestCase
     {
         $product = $this->createProductInDb();
 
-        $this->client->request('GET', '/products/' . $product->getId());
+        $this->client->request('GET', '/api/products/' . $product->getId());
 
         self::assertResponseIsSuccessful();
 
@@ -88,7 +88,7 @@ class ProductControllerTest extends WebTestCase
 
         $this->client->request(
             'PATCH',
-            '/products/' . $product->getId(),
+            '/api/products/' . $product->getId(),
             [],
             [],
             ['CONTENT_TYPE' => 'application/json'],
@@ -116,7 +116,7 @@ class ProductControllerTest extends WebTestCase
         $product = $this->createProductInDb();
         $id = $product->getId();
 
-        $this->client->request('DELETE', '/products/' . $id);
+        $this->client->request('DELETE', '/api/products/' . $id);
 
         self::assertResponseIsSuccessful();
 
